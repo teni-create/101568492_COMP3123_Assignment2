@@ -1,0 +1,60 @@
+{
+  "info": {
+    "_postman_id": "a7bd1410-a286-4be1-8249-1015684920002",
+    "name": "101568492 COMP3123 Assignment 2",
+    "description": "Manual API requests for the secured employee-management API and the Assignment 2 search and picture-upload requirements. Set baseUrl to the API origin. Login requests use disposable test accounts. No tokens are stored in this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "usernameA", "value": "assignment_user_a" },
+    { "key": "emailA", "value": "usera@example.com" },
+    { "key": "usernameB", "value": "assignment_user_b" },
+    { "key": "emailB", "value": "userb@example.com" },
+    { "key": "testPassword", "value": "AssignmentTest123!" },
+    { "key": "tokenA", "value": "" },
+    { "key": "tokenB", "value": "" },
+    { "key": "employeeAId", "value": "" },
+    { "key": "employeeBId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health check", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health" } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Signup User A", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{usernameA}}\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/user/signup" } },
+        { "name": "Login User A", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{usernameA}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/user/login" } },
+        { "name": "Signup User B", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{usernameB}}\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/user/signup" } },
+        { "name": "Login User B", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{testPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/user/login" } }
+      ]
+    },
+    {
+      "name": "Employees — User A",
+      "item": [
+        { "name": "List User A employees", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees" } },
+        { "name": "Create employee (JSON)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alex\",\n  \"last_name\": \"Morgan\",\n  \"email\": \"alex.morgan@example.com\",\n  \"position\": \"Developer\",\n  \"salary\": 68000,\n  \"date_of_joining\": \"2026-11-01\",\n  \"department\": \"Engineering\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/emp/employees" } },
+        { "name": "Create employee (profile picture)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "body": { "mode": "formdata", "formdata": [{ "key": "first_name", "value": "Jordan", "type": "text" }, { "key": "last_name", "value": "Lee", "type": "text" }, { "key": "email", "value": "jordan.lee@example.com", "type": "text" }, { "key": "position", "value": "Designer", "type": "text" }, { "key": "salary", "value": "64000", "type": "text" }, { "key": "date_of_joining", "value": "2026-11-01", "type": "text" }, { "key": "department", "value": "Design", "type": "text" }, { "key": "profile_picture", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/v1/emp/employees" } },
+        { "name": "Search by department", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees/search?department=Engineering" } },
+        { "name": "Search by position", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees/search?position=Developer" } },
+        { "name": "Search with no matches", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees/search?department=NoSuchDepartment" } },
+        { "name": "View employee by ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeAId}}" } },
+        { "name": "Update employee by ID", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alex\",\n  \"last_name\": \"Morgan\",\n  \"email\": \"alex.morgan@example.com\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 72000,\n  \"date_of_joining\": \"2026-11-01\",\n  \"department\": \"Engineering\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeAId}}" } },
+        { "name": "Update employee with picture", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "body": { "mode": "formdata", "formdata": [{ "key": "first_name", "value": "Alex", "type": "text" }, { "key": "last_name", "value": "Morgan", "type": "text" }, { "key": "email", "value": "alex.morgan@example.com", "type": "text" }, { "key": "position", "value": "Senior Developer", "type": "text" }, { "key": "salary", "value": "72000", "type": "text" }, { "key": "date_of_joining", "value": "2026-11-01", "type": "text" }, { "key": "department", "value": "Engineering", "type": "text" }, { "key": "profile_picture", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeAId}}" } },
+        { "name": "Delete employee by query ID", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{tokenA}}" }], "url": "{{baseUrl}}/api/v1/emp/employees?eid={{employeeAId}}" } }
+      ]
+    },
+    {
+      "name": "Ownership checks",
+      "item": [
+        { "name": "User B cannot read User A employee", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }], "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeAId}}" } },
+        { "name": "User B cannot update User A employee", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"first_name\": \"Alex\",\n  \"last_name\": \"Morgan\",\n  \"email\": \"alex.morgan@example.com\",\n  \"position\": \"Developer\",\n  \"salary\": 68000,\n  \"date_of_joining\": \"2026-11-01\",\n  \"department\": \"Engineering\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeAId}}" } },
+        { "name": "User B cannot delete User A employee", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }], "url": "{{baseUrl}}/api/v1/emp/employees?eid={{employeeAId}}" } }
+      ]
+    }
+  ]
+}
